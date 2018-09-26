@@ -9,6 +9,10 @@ In Python, multithreading is ineffective at concurrency for CPU bound tasks due 
 
 _Our use-case and decision:_ 
 
-We initially planned to use gRPC based server for training models but could not go through with that idea because gRPC, as of today (09/26/2018), does not allow server side `fork()`. We need a process/thread separate from main server for training the requested model so that the server API is "async" and can return result to caller rather than timing out. (Yes, streaming API was an option, more of a hack, but it was an unnecessary evil with client side memory usage implications, a memory that can be put to better use).
+We initially planned to use gRPC based server for training models but could not go through with that idea because gRPC, as of today (09/26/2018), does not allow server side `fork()`. We need a process/thread separate from main server for training the requested model so that the server API is "async" and can return result to caller rather than timing out. 
+
+Yes, we also considered
+- streaming API: more of a hack, but it was an unnecessary evil with client side memory usage implications, a memory that can be put to better use)
+- preforking: pre-forking like `unicorn` in ruby, but managing a pool would bring new set of challenges and we are short on time.
 
 So, we decided to the keep the training service integrated in the main application for now. (Later, we can create a REST/gRPC based trainer which can reside in a GPU intensive system and can be used for training.)
