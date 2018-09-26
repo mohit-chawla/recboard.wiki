@@ -15,4 +15,7 @@ Yes, we also considered
 - _**streaming API:**_ more of a hack, but it was an unnecessary evil with client side memory usage implications, a memory that can be put to better use)
 - _**preforking:**_ pre-forking like `unicorn` in ruby, but managing a pool would bring new set of challenges and we are short on time.
 
+I wish this was all in golang, but we have a few compelling reasons to stay in python.
+
 So, we decided to the keep the training service integrated in the main application for now. (Later, we can create a REST/gRPC based trainer which can reside in a GPU intensive system and can be used for training.)
+
