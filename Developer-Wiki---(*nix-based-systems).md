@@ -8,7 +8,6 @@
  `. ./recboard-dev.sh`
 
 ## Using developer tools
-1. Go to repository: `cd $RBROOT`
+1. Go to repository: `cd $RBROOT` (This will activate `venv`, if present)
 2. Run django server: `board`
-3. Run backend server: `rear`
  
