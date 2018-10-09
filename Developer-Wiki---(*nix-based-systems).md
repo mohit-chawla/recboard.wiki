@@ -5,7 +5,7 @@
  cd `~`; git clone git@github.com:mohit-chawla/recboard.git
 
 2. Go to cloned repository and run developer tools script:
- `. ./recboard-dev.sh`
+ `. ./devtools-recboard.sh`
 
 ## Using developer tools
 1. Go to repository: `cd $RBROOT` (This will activate `venv`, if present)
